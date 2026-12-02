@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/settings.js?v=35"></script>
+  <meta name="theme-color" content="#fbf7f2">
+  <title>Rina Suenelle — Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design.css?v=35">
+  <link rel="stylesheet" href="css/editor.css?v=35">
+  <link rel="stylesheet" href="css/theme.css?v=35">
+</head>
+<body class="editor-page">
+  <div class="editor-header"><div class="editor-shell">
+    <header class="editor-topbar">
+      <a class="editor-brand" href="homepage.html"><span data-site="site_name">Rina Suenelle</span><span aria-hidden="true">✿</span></a>
+      <div class="editor-top-actions">
+        <button class="back-site-btn" data-settings type="button">Settings</button>
+        <div class="notification-wrap">
+          <button class="notification-btn" id="notificationBtn" type="button" aria-label="Open notifications" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            <span class="notification-badge" id="notificationBadge" hidden>0</span>
+          </button>
+          <aside class="notification-popover" id="notificationPopover" hidden>
+            <div class="notification-head">
+              <div><small>Recent activity</small><strong>Notifications</strong></div>
+              <button id="notificationClose" type="button">Close</button>
+            </div>
+            <div class="notification-list" id="notificationList"></div>
+          </aside>
+        </div>
+      </div>
+    </header>
+    </div></div>
+    <div class="editor-shell">
+    <main>
+      <section class="editor-hero">
+        <div>
+          <p class="editor-eyebrow">Private editor</p>
+          <h1>Your diary desk</h1>
+          <p class="editor-intro">Write, organize, archive, and quietly keep track of how your stories are being read.</p>
+          <p class="editor-status" id="ownerStatus">Loading diaries…</p>
+        </div>
+        <button class="editor-new-btn" id="newEntryBtn" type="button"><span aria-hidden="true">＋</span> New diary</button>
+      </section>
+
+      <section class="editor-workspace">
+        <div class="editor-tools" role="tablist" aria-label="Editor views">
+          <button class="tool-btn active" id="diariesTab" type="button" role="tab">Diaries</button>
+          <button class="tool-btn" id="draftsTab" type="button" role="tab">Drafts <span id="draftBadge"></span></button>
+          <button class="tool-btn" id="archivesTab" type="button" role="tab">Archives <span id="archiveBadge"></span></button>
+          <button class="tool-btn" id="statisticsTab" type="button" role="tab">Statistics</button>
+        </div>
+
+        <div class="dashboard" id="dashboard">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <small>Published diaries</small><strong id="statDiaries">0</strong><span>Live on the journal</span>
+            </article>
+            <article class="stat-card">
+              <small>Total reads</small><strong id="statViews">0</strong><span>All-time opens</span>
+            </article>
+            <button class="stat-card activity-card" id="reactionsCard" type="button" data-activity="reactions" aria-controls="activityPanel">
+              <small>Total reactions</small><strong id="statReactions">0</strong><span>View latest hearts <b aria-hidden="true">→</b></span>
+            </button>
+            <button class="stat-card activity-card" id="commentsCard" type="button" data-activity="comments" aria-controls="activityPanel">
+              <small>Total comments</small><strong id="statComments">0</strong><span>View latest notes <b aria-hidden="true">→</b></span>
+            </button>
+          </div>
+
+          <div class="stat-wide" id="mostReadBox">
+            <span class="stat-wide-label">Most read diary</span>
+            <strong id="mostReadTitle">—</strong>
+            <span><b id="mostReadPercent">0%</b> of all reads</span>
+          </div>
+
+          <section class="analytics-section" aria-labelledby="analyticsTitle">
+            <div class="analytics-heading">
+              <div>
+                <p class="activity-eyebrow">Analytics</p>
+                <h2 id="analyticsTitle">Reader activity over time</h2>
+                <p>Reads, reactions and comments per day. Your own visits are not counted once you set a password.</p>
+              </div>
+              <div class="range-switch" role="group" aria-label="Analytics date range">
+                <button class="active" type="button" data-days="7">7 days</button>
+                <button type="button" data-days="30">30 days</button>
+              </div>
+            </div>
+
+            <div class="analytics-grid">
+              <article class="chart-card">
+                <div class="chart-card-head"><div><small>Reads</small><strong id="viewsPeriodTotal">0</strong></div><span>Page opens</span></div>
+                <div class="chart-area" id="viewsChart" aria-label="Reads graph"></div>
+              </article>
+              <article class="chart-card">
+                <div class="chart-card-head"><div><small>Engagement</small><strong id="engagementPeriodTotal">0</strong></div><span>Reactions + comments</span></div>
+                <div class="chart-legend"><span><i class="legend-reaction"></i> Reactions</span><span><i class="legend-comment"></i> Comments</span></div>
+                <div class="chart-area" id="engagementChart" aria-label="Engagement graph"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="activity-panel" id="activityPanel" hidden aria-live="polite">
+            <div class="activity-panel-head">
+              <div><p class="activity-eyebrow" id="activityEyebrow">Recent activity</p><h2 id="activityTitle">Latest reactions</h2></div>
+              <button class="activity-close" id="activityClose" type="button">Close</button>
+            </div>
+            <p class="activity-note" id="activityNote">Reader IDs are anonymous browser identifiers unless a reader entered a name.</p>
+            <div class="activity-list" id="activityList"></div>
+          </section>
+        </div>
+
+        <div class="editor-list-heading" id="listHeading">
+          <span id="listHeadingTitle">Entries</span>
+          <span id="listHeadingSub">Manage your published writing</span>
+        </div>
+        <ul class="entries owner-entries" id="ownerList"></ul>
+
+        <div id="editorDangerZone" hidden></div>
+      </section>
+    </main>
+
+    <footer class="editor-footer"><span><span data-site="site_name">Rina Suenelle</span> · Private editor</span></footer>
+  </div>
+
+  <div class="overlay" id="reader" aria-hidden="true">
+    <article class="overlay-inner reader-page editor-preview-page">
+      <div class="preview-top-actions">
+        <button class="back-link" id="readerClose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>All diaries</button>
+        <button class="reader-edit" id="readerEditBtn" type="button">Edit this diary</button>
+      </div>
+      <div class="meta-row"><span class="meta-flower" aria-hidden="true">✿</span><span id="readerDate"></span><span class="read-time" id="readerTime"></span></div>
+      <h2 class="reader-title" id="readerTitle"></h2><p class="dek" id="readerDek"></p><div class="reader-body" id="readerBody"></div>
+    </article>
+  </div>
+
+  <div class="overlay" id="composer" aria-hidden="true">
+    <section class="composer-shell">
+      <header class="composer-header">
+        <button class="overlay-close" id="composerClose" type="button">← Close</button>
+        <div class="composer-header-right"><span class="autosave-status" id="composerAutosaveStatus">Ready</span><span class="composer-label">Diary composer</span></div>
+      </header>
+
+      <div class="composer-layout">
+        <div class="composer-main">
+          <h2 class="composer-heading" id="composerHeading">New diary</h2>
+          <div class="field"><label for="fieldTitle">Title</label><input type="text" id="fieldTitle" class="title-input" placeholder="Give it a title"></div>
+          <div class="field"><label for="fieldTeaser">One-line teaser</label><input type="text" id="fieldTeaser" placeholder="A single sentence that pulls readers in"></div>
+          <div class="field body-field"><label for="fieldBody">Full diary</label><div class="body-tools"><span id="wordCount">0 words</span></div><textarea id="fieldBody" placeholder="Write the whole thing here"></textarea></div>
+        </div>
+
+        <aside class="composer-side">
+          <div class="composer-side-card">
+            <p class="side-label">Publish details</p>
+            <div class="field"><label for="fieldDate">Date</label><input type="date" id="fieldDate"></div>
+            <div class="field"><label for="fieldCategory">Category</label>
+              <select id="fieldCategory">
+                <option value="Personal">Personal</option><option value="Growth">Growth</option><option value="Purpose">Purpose</option><option value="Career">Career</option><option value="Relationships">Relationships</option><option value="Reflections">Reflections</option>
+              </select>
+            </div>
+            <label class="featured-toggle"><input type="checkbox" id="fieldFeatured"><span><strong>Feature on homepage</strong><small>Pin this diary as the main Latest Entry.</small></span></label>
+            <p class="composer-tip">Drafts stay private. Published diaries appear on the homepage immediately.</p>
+          </div>
+          <div class="composer-actions composer-actions-stack">
+            <button class="btn-ghost" id="composerPreview" type="button">Preview</button>
+            <button class="btn-ghost" id="composerDraft" type="button">Save draft</button>
+            <button class="btn-primary" id="composerSave" type="button">Publish diary</button>
+            <button class="composer-cancel-link" id="composerCancel" type="button">Cancel</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="unsavedModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="unsavedTitle">
+      <p class="modal-eyebrow">Unsaved changes</p><h3 id="unsavedTitle">Save your work?</h3><p class="modal-sub">This diary has unsaved changes. Save as a draft before you leave?</p>
+      <div class="modal-actions"><button class="btn-primary" id="unsavedSave" type="button">Save draft</button><button class="btn-ghost" id="unsavedDiscard" type="button">Discard</button></div>
+    </div>
+  </div>
+
+  <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden>
+  <script src="js/ui.js?v=35"></script>
+  <script src="js/db.js?v=35"></script>
+  <script src="js/shared.js?v=35"></script>
+  <script src="js/editor-core.js?v=35"></script>
+  <script src="js/editor-composer.js?v=35"></script>
+  <script src="js/customize.js?v=35"></script>
+  <script src="js/editor.js?v=35"></script>
+</body>
+</html>

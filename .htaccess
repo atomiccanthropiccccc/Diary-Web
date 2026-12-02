@@ -1,0 +1,8 @@
+DirectoryIndex homepage.html
+Options -Indexes
+<FilesMatch "^(clear-all-diaries\.sql|config\.php|database\.sql|feature-migration\.sql|README\.txt)$">
+  Require all denied
+</FilesMatch>
+<Files "db.php">
+  Require all granted
+</Files>

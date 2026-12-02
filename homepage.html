@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/settings.js?v=35"></script>
+  <meta name="theme-color" content="#fbf7f2">
+  <title>Rina Suenelle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design.css?v=35">
+  <link rel="stylesheet" href="css/theme.css?v=35">
+</head>
+<body class="homepage-page" id="top">
+  <div class="site-header"><div class="site-shell">
+    <header class="site-topbar">
+      <a class="brand-lockup desktop-brand" href="#top" aria-label="Home">
+        <span data-site="site_name">Rina Suenelle</span>
+        <span class="mini-flower" aria-hidden="true">✿</span>
+      </a>
+
+      <button class="mobile-icon-btn mobile-menu-toggle" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="active" href="#top">Home</a>
+        <a href="#diaries">Diaries</a>
+        <a href="#about" data-show-if="about_text,about_photo" hidden>About</a>
+        <a href="#contact" data-show-if="instagram,youtube,facebook" hidden>Contact</a>
+        <a href="#" data-settings>Settings</a>
+      </nav>
+
+      <div class="topbar-actions">
+        
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Search diaries">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        </button>
+        <button class="editor-entry-btn desktop-editor-btn" id="editorBtn" type="button">Go to Editor</button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#top">Home</a>
+      <a href="#diaries">Diaries</a>
+      <a href="#mobileAbout" data-show-if="about_text,about_photo" hidden>About</a>
+      <a href="#mobileContact" data-show-if="instagram,youtube,facebook" hidden>Contact</a>
+      <a href="#" data-settings>Settings</a>
+      <button id="mobileEditorBtn" type="button">Go to Editor</button>
+    </nav>
+
+    <section class="search-drawer" id="searchDrawer" aria-hidden="true">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Search diaries by title or words…" autocomplete="off">
+        <button id="searchCloseBtn" type="button" aria-label="Close search">Close</button>
+      </div>
+    </section>
+
+  </div></div>
+  <div class="site-shell">
+    <div class="page-grid">
+      <main class="main-column">
+        <section class="hero" aria-labelledby="siteTitle">
+          <div class="hero-copy">
+            <p class="eyebrow" data-site="eyebrow" data-optional hidden></p>
+            <div class="mobile-brand-line">
+              <h1 id="siteTitle" data-site="site_name">Rina Suenelle</h1>
+              <span class="hero-flower" aria-hidden="true">✿</span>
+            </div>
+            <p class="hero-subtitle" data-site="tagline" data-optional hidden></p>
+          </div>
+
+          <div class="hero-note" aria-hidden="true" data-show-if="hero_note" hidden>
+            <span data-site="hero_note" data-multiline></span>
+            <span class="hero-botanical">✿</span>
+          </div>
+        </section>
+
+        <section class="diary-section" id="diaries" aria-label="Diary entries">
+          <nav class="years" id="yearNav" aria-label="Filter diaries by year"></nav>
+
+          <div class="empty" id="viewerEmpty" hidden>
+            <strong>Nothing to show here yet.</strong>
+            Try another year or clear your search.
+          </div>
+
+          <section class="featured-entry" id="featuredEntry" aria-live="polite"></section>
+
+          <section class="previous-section" id="previousSection">
+            <h2 class="section-title">Previous entries</h2>
+            <ul class="entries" id="viewerList"></ul>
+          </section>
+        </section>
+
+        <section class="mobile-about-card" id="mobileAbout" data-show-if="about_text,about_photo" hidden>
+          <img data-site-img="about_photo" alt="" hidden>
+          <div>
+            <h2 data-site="about_title" data-fallback="About me"></h2>
+            <p data-site="about_text" data-multiline></p>
+          </div>
+        </section>
+
+        <section class="mobile-categories" aria-label="Explore by category">
+          <h2>Explore by category</h2>
+          <div class="category-list">
+            <button type="button" data-category="Personal">Personal</button>
+            <button type="button" data-category="Growth">Growth</button>
+            <button type="button" data-category="Purpose">Purpose</button>
+            <button type="button" data-category="Career">Career</button>
+          </div>
+        </section>
+
+        <section class="mobile-contact" id="mobileContact" aria-label="Social links" data-show-if="instagram,youtube,facebook" hidden>
+          <div class="social-row">
+            <a href="#" data-social="instagram" hidden target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+            <a href="#" data-social="youtube" hidden target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.1a3 3 0 0 0-2.1-2.1C18.1 5.5 12 5.5 12 5.5S5.9 5.5 4.1 6A3 3 0 0 0 2 8.1 15 15 0 0 0 1.5 12 15 15 0 0 0 2 15.9 3 3 0 0 0 4.1 18c1.8.5 7.9.5 7.9.5s6.1 0 7.9-.5a3 3 0 0 0 2.1-2.1 15 15 0 0 0 .5-3.9 15 15 0 0 0-.5-3.9ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z" fill="currentColor" stroke="none"></path></svg>
+            </a>
+            <a href="#" data-social="facebook" hidden target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8H17V4.5h-2.8c-3.1 0-5.2 1.9-5.2 5.5V12H6v3.5h3V22h4v-6.5h3.2L16.8 12H13V10c0-1.3.5-2 1.5-2Z" fill="currentColor" stroke="none"></path></svg>
+            </a>
+          </div>
+          <span class="mobile-signoff" data-site="signoff" data-optional hidden></span>
+        </section>
+      </main>
+
+      <aside class="sidebar" aria-label="About and links">
+        <section class="about-panel" id="about" data-show-if="about_text,about_photo" hidden>
+          <img data-site-img="about_photo" alt="" hidden>
+          <h2 data-site="about_title" data-fallback="About me"></h2>
+          <p data-site="about_text" data-multiline></p>
+        </section>
+
+        <section class="quote-panel" data-show-if="quote_text" hidden>
+          <span class="quote-mark">“</span>
+          <blockquote data-site="quote_text" data-multiline></blockquote>
+        </section>
+
+        <section class="category-panel">
+          <h2>Explore by category</h2>
+          <div class="category-list">
+            <button type="button" data-category="Personal">Personal</button>
+            <button type="button" data-category="Growth">Growth</button>
+            <button type="button" data-category="Purpose">Purpose</button>
+            <button type="button" data-category="Career">Career</button>
+            <button type="button" data-category="Relationships">Relationships</button>
+            <button type="button" data-category="Reflections">Reflections</button>
+          </div>
+        </section>
+
+        <section class="contact-panel" id="contact" data-show-if="instagram,youtube,facebook" hidden>
+          <h2>Let’s connect</h2>
+          <p>Find me on</p>
+          <div class="social-row">
+            <a href="#" data-social="instagram" hidden target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+            <a href="#" data-social="youtube" hidden target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.1a3 3 0 0 0-2.1-2.1C18.1 5.5 12 5.5 12 5.5S5.9 5.5 4.1 6A3 3 0 0 0 2 8.1 15 15 0 0 0 1.5 12 15 15 0 0 0 2 15.9 3 3 0 0 0 4.1 18c1.8.5 7.9.5 7.9.5s6.1 0 7.9-.5a3 3 0 0 0 2.1-2.1 15 15 0 0 0 .5-3.9 15 15 0 0 0-.5-3.9ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z" fill="currentColor" stroke="none"></path></svg>
+            </a>
+            <a href="#" data-social="facebook" hidden target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 8H17V4.5h-2.8c-3.1 0-5.2 1.9-5.2 5.5V12H6v3.5h3V22h4v-6.5h3.2L16.8 12H13V10c0-1.3.5-2 1.5-2Z" fill="currentColor" stroke="none"></path></svg>
+            </a>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <span>© <span data-year></span> <span data-site="site_name">Rina Suenelle</span>. All rights reserved.</span>
+      <span class="footer-note" data-site="signoff" data-optional hidden></span>
+    </footer>
+  </div>
+
+  <!-- Reader overlay -->
+  <div class="overlay" id="reader" aria-hidden="true">
+    <article class="overlay-inner reader-page">
+      <button class="back-link" id="readerClose" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+        All diaries
+      </button>
+
+      <div class="meta-row">
+        <span class="meta-flower" aria-hidden="true">✿</span>
+        <span id="readerDate"></span><span class="read-time" id="readerTime"></span>
+      </div>
+      <h2 class="reader-title" id="readerTitle"></h2>
+      <p class="dek" id="readerDek"></p>
+      <div class="reader-body" id="readerBody"></div>
+
+      <div class="wavy-divider" aria-hidden="true">~ ✿ ~</div>
+      <div class="react-row">
+        <button class="react-btn" id="reactBtn" type="button">
+          <span id="reactIcon">♡</span>
+          <span id="reactCount">0</span>
+        </button>
+        <button class="react-btn share-btn" id="shareBtn" type="button">Copy link</button>
+      </div>
+      <div id="notesList"></div>
+      <div class="note-form">
+        <label for="noteAuthor">Your name <span style="font-weight:400;opacity:.7">(optional)</span></label>
+        <input id="noteAuthor" type="text" maxlength="100" placeholder="Anonymous reader">
+        <label for="noteInput">Leave a note</label>
+        <textarea id="noteInput" placeholder="Leave a note…"></textarea>
+        <button class="btn-ghost" id="noteSubmit" type="button">Post note</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Editor login modal -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <p class="modal-eyebrow">Private space</p>
+      <h3 id="loginTitle">Owner login</h3>
+      <p class="modal-sub">Log in to write and manage diaries.</p>
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password">
+      </div>
+      <p class="modal-error" id="loginError">Enter a username and password.</p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="loginSubmit" type="button">Log in</button>
+        <button class="btn-ghost" id="loginCancel" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/ui.js?v=35"></script>
+  <script src="js/db.js?v=35"></script>
+  <script src="js/shared.js?v=35"></script>
+  <script src="js/homepage.js?v=35"></script>
+</body>
+</html>
